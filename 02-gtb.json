@@ -1,0 +1,6 @@
+{
+  "title": "Gestion Technique Active du Bâtiment",
+  "description": "Programmation d'automates, supervision multi-protocoles, plans de comptage conformes décret BACS.",
+  "order": 2,
+  "iconPath": "M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125V21M3 3h18M3 21h18m-12-3v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V18M3 7.5h18M3 12h18"
+}

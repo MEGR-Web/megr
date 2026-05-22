@@ -1,0 +1,373 @@
+---
+/**
+ * Page d'accueil megr.fr.
+ *
+ * Architecture :
+ *  - Données structurées : src/content/{services,clients,brands}/*.json
+ *  - Validation via Zod : un fichier mal foutu fait planter le build.
+ *  - Textes éditoriaux : directement dans ce fichier (Markdown si tu veux les
+ *    sortir un jour, mais pour une vitrine c'est ok de les avoir ici).
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Chargement et tri des collections
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const clients  = (await getCollection('clients')).sort((a, b) => a.data.order - b.data.order);
+const brands   = (await getCollection('brands')).sort((a, b) => a.data.order - b.data.order);
+
+// Marquee : 12 premiers clients dupliqués pour l'effet défilement
+const marquee = [...clients.slice(0, 12), ...clients.slice(0, 12)];
+
+const protocols = ['Modbus', 'BACnet', 'KNX', 'DALI', 'M-Bus', 'OPC UA', 'SNMP', 'LoRaWAN'];
+const cities = ['Toulouse', 'Bordeaux', 'Montpellier', 'Pau', 'Tarbes', 'Albi', 'Rodez', 'Carcassonne', 'Nîmes', 'Périgueux', 'Limoges', '+ toute la zone'];
+
+const heroStats = [
+  { num: '3',  suf: '',  lab: 'ans' },
+  { num: '7',  suf: '',  lab: 'éditeurs' },
+  { num: '2',  suf: '',  lab: 'régions' },
+  { num: '8',  suf: '',  lab: 'protocoles' },
+];
+
+const numbers = [
+  { big: '2023',   sup: '',  desc: 'Année de création — SARL fondée à Toulouse' },
+  { big: '20',     sup: '+', desc: 'Grands comptes et partenaires installateurs' },
+  { big: '7',      sup: '',  desc: 'Plateformes & éditeurs maîtrisés' },
+  { big: '100',    sup: '%', desc: 'Projets livrés en interne, sans sous-traitance' },
+];
+
+const values = [
+  { num: '01', title: 'Réactivité', text: 'Structure à taille humaine, décisions rapides, interventions terrain sous 48h sur la zone Occitanie / Nouvelle-Aquitaine.' },
+  { num: '02', title: 'Expertise multi-marques', text: 'Pas de monoculture : Siemens, Distech, Tridium, iSMA, Sauter, WAGO. Vous gardez la main sur votre installation.' },
+  { num: '03', title: 'Engagement long terme', text: 'Documentation, formation exploitant, télémaintenance sécurisée. Une GTB se vit sur 15 ans — on en tient compte dès le projet.' },
+];
+
+const contacts = [
+  { role: '— Direction', name: 'Erwan ___', title: 'Cogérant — Mise en service GTB', tel: '06 17 69 87 62', email: 'erwan@megr.fr' },
+  { role: '— Commerce',  name: '___',       title: 'Cogérant — Études & chiffrages',  tel: '',              email: 'commerce@megr.fr' },
+  { role: '— Technique', name: '___',       title: 'Cogérant — Supervision & SAV',    tel: '',              email: 'support@megr.fr' },
+];
+---
+<BaseLayout>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>Dossier de présentation</span>
+        <span class="sep">/</span>
+        <span>Édition 2026</span>
+        <span class="sep">/</span>
+        <span>Toulouse — Occitanie</span>
+      </div>
+
+      <h1>
+        L'expertise <span class="navy-accent">GTB</span><br/>
+        qui pilote <span class="serif-accent">vos énergies.</span>
+      </h1>
+
+      <p class="lead">
+        MEG Régulation conçoit, déploie et maintient des solutions de Gestion Technique du Bâtiment
+        à forte valeur ajoutée pour installateurs CVC, mainteneurs, maîtres d'ouvrage et bureaux
+        d'études — du tertiaire à l'hospitalier, en passant par l'industrie et les ERP.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn-primary">
+          Démarrer un projet
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+          </svg>
+        </a>
+        <a href="#services" class="btn-ghost">Découvrir nos services</a>
+      </div>
+
+      <div class="hero-stats">
+        {heroStats.map((s) => (
+          <div class="hero-stat">
+            <div class="num">{s.num}<small>{s.suf}</small></div>
+            <div class="label">{s.lab}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ========== QUI SOMMES-NOUS ========== -->
+  <section class="qui" id="qui">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">01 — Qui sommes-nous</div>
+        <h2 class="section-title">
+          Une structure <em>à taille humaine</em>,<br/>
+          à la hauteur des grands enjeux énergétiques.
+        </h2>
+      </div>
+
+      <div class="qui-grid">
+        <div class="qui-text reveal">
+          <p>Créée en <strong>juillet 2023</strong> à Toulouse, MEG Régulation est née de la volonté de ses trois dirigeants — tous ingénieurs GTC/GTB — de proposer une prestation à forte valeur ajoutée pour répondre aux <strong>impératifs actuels de gestion des énergies</strong> dans les bâtiments&nbsp;: décret BACS, RE2020, sobriété énergétique, comptage réglementaire.</p>
+          <p>Spécialisée dans les domaines du chauffage, de la ventilation, de la climatisation et de la gestion technique du bâtiment, l'entreprise est <strong>réactive et disponible</strong>, à l'écoute de vos attentes et en cohérence avec les évolutions techniques de notre métier.</p>
+          <p>Nos équipes interviennent pour vous offrir des solutions sur mesure, adaptées à vos besoins, pour tous les secteurs <strong>tertiaires, hospitaliers, ERP et industriels</strong>, tant sur des projets neufs qu'en site occupé. Sur la base de solides partenariats — <strong>SIEMENS Solution Partner</strong>, Distech, iSMA, Tridium, Sauter, WAGO — nos associés vous proposent des solutions techniques d'optimisation et de maîtrise énergétique novatrices et efficaces.</p>
+        </div>
+
+        <div class="id-card reveal">
+          <div class="id-tag">Carte d'identité</div>
+          <div class="id-signature">
+            <em>SARL MEG Régulation</em><br/>Solution Partner Siemens Building Technologies.
+          </div>
+          <div class="id-meta">
+            <div><span>Forme juridique</span><strong>SARL</strong></div>
+            <div><span>Création</span><strong>Juillet 2023</strong></div>
+            <div><span>Siège</span><strong>Toulouse (31)</strong></div>
+            <div><span>Effectif</span><strong>3 cogérants</strong></div>
+            <div><span>Zone</span><strong>Occitanie / N.-Aquitaine</strong></div>
+            <div><span>Secteur</span><strong>Tertiaire, hospitalier, ERP, industrie</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== SERVICES ========== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">02 — Nos services</div>
+        <h2 class="section-title">
+          Optimisez et pérennisez la <em>performance énergétique</em><br/>
+          de vos installations.
+        </h2>
+      </div>
+
+      <div class="services-grid">
+        {services.map((s, i) => (
+          <div class="service-card reveal">
+            <div class="num">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</div>
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d={s.data.iconPath} />
+            </svg>
+            <div>
+              <h3>{s.data.title}</h3>
+              <p>{s.data.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== CHIFFRES ========== -->
+  <section class="numbers">
+    <div class="container">
+      <div class="section-header reveal" style="margin-bottom: 64px;">
+        <div class="section-tag">— En chiffres</div>
+        <h2 class="section-title">Les chiffres qui <em>témoignent.</em></h2>
+      </div>
+      <div class="numbers-grid">
+        {numbers.map((n) => (
+          <div class="reveal">
+            <div class="big">{n.big}{n.sup && <sup>{n.sup}</sup>}</div>
+            <div class="desc">{n.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== EXPERTISE ========== -->
+  <section class="expertise" id="expertise">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">03 — Compétences techniques</div>
+        <h2 class="section-title">
+          Multi-marques, multi-métiers,<br/>
+          <em>multi-protocoles.</em>
+        </h2>
+      </div>
+
+      <div class="reveal">
+        <div class="label-mono">Plateformes &amp; éditeurs</div>
+        <div class="brands-row">
+          {brands.map((b) => (
+            <div class="brand-card">
+              {b.data.badge && <div class="badge">{b.data.badge}</div>}
+              <div class="name">{b.data.name}</div>
+              <div class="role">{b.data.role}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="label-mono">Protocoles maîtrisés</div>
+        <div class="protocols">
+          {protocols.map((p) => <div class="protocol">{p}</div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== VALEURS ========== -->
+  <section class="values">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">04 — Nos valeurs ajoutées</div>
+        <h2 class="section-title">Trois engagements <em>non négociables.</em></h2>
+      </div>
+
+      <div class="values-grid">
+        {values.map((v) => (
+          <div class="value-card reveal">
+            <div class="v-num">{v.num}</div>
+            <h4>{v.title}</h4>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== ZONE D'INTERVENTION ========== -->
+  <section class="zone" id="zone">
+    <div class="container">
+      <div class="zone-grid">
+        <div class="reveal">
+          <div class="section-tag">05 — Zone d'intervention</div>
+          <h2>La force d'une <em>structure de proximité.</em></h2>
+          <p>Implantée à Toulouse, MEG Régulation intervient sur l'ensemble de l'<strong>Occitanie</strong> et de la <strong>Nouvelle-Aquitaine</strong>.</p>
+          <p>Notre maillage régional garantit une réactivité terrain optimale et un accompagnement de proximité, valeurs que nous plaçons au cœur de notre offre.</p>
+
+          <div class="zone-cities">
+            {cities.map((c, i) => (
+              <div class={i === 0 ? 'city primary' : 'city'}>{c}</div>
+            ))}
+          </div>
+        </div>
+
+        <div class="reveal">
+          <svg class="map-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(79,175,52,0.07)" stroke-width="0.5"/>
+              </pattern>
+              <radialGradient id="glow" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="rgba(79,175,52,0.28)"/>
+                <stop offset="100%" stop-color="rgba(79,175,52,0)"/>
+              </radialGradient>
+            </defs>
+            <rect width="500" height="500" fill="url(#grid)"/>
+            <circle cx="260" cy="320" r="180" fill="url(#glow)"/>
+            <path d="M 130 80 L 200 60 L 280 70 L 360 90 L 410 140 L 430 220 L 420 290 L 380 360 L 320 410 L 240 430 L 170 410 L 110 360 L 90 280 L 80 200 L 100 130 Z"
+                  fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            <path d="M 110 220 L 170 200 L 230 200 L 300 230 L 360 270 L 380 330 L 350 380 L 280 410 L 210 410 L 150 380 L 110 330 L 90 280 Z"
+                  fill="rgba(79,175,52,0.20)" stroke="#4FAF34" stroke-width="1.5"/>
+            <g>
+              <circle cx="260" cy="330" r="14" fill="#4FAF34" opacity="0.3">
+                <animate attributeName="r" from="8" to="26" dur="2.2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" from="0.5" to="0" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="260" cy="330" r="6" fill="#6CC74E"/>
+              <circle cx="260" cy="330" r="2.5" fill="#FBFBFD"/>
+              <text x="280" y="335" fill="#FBFBFD" font-family="Geist Sans, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.02em">Toulouse</text>
+              <text x="280" y="350" fill="#6CC74E" font-family="Geist Mono, monospace" font-size="9" letter-spacing="1">SIÈGE</text>
+            </g>
+            <g fill="#FBFBFD" font-family="Geist Mono, monospace" font-size="9" letter-spacing="0.5">
+              <circle cx="170" cy="270" r="3" fill="#6CC74E"/><text x="120" y="265">Bordeaux</text>
+              <circle cx="320" cy="370" r="3" fill="#6CC74E"/><text x="335" y="375">Montpellier</text>
+              <circle cx="180" cy="380" r="3" fill="#6CC74E"/><text x="125" y="395">Pau</text>
+              <circle cx="220" cy="370" r="3" fill="#6CC74E"/><text x="195" y="395">Tarbes</text>
+              <circle cx="290" cy="300" r="3" fill="#6CC74E"/><text x="300" y="295">Albi</text>
+              <circle cx="280" cy="260" r="3" fill="#6CC74E"/><text x="290" y="255">Rodez</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== CLIENTS ========== -->
+  <section class="clients" id="references">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">06 — Ils nous font confiance</div>
+        <h2 class="section-title">
+          Plus de <em>20 grands comptes</em><br/>
+          et partenaires installateurs.
+        </h2>
+      </div>
+    </div>
+
+    <div class="clients-marquee-wrap">
+      <div class="clients-marquee">
+        {marquee.map((c) => <span>{c.data.name}</span>)}
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="clients-grid reveal">
+        {clients.map((c) => <div class="client-tile">{c.data.name}</div>)}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal" style="margin-bottom: 32px;">
+        <div class="section-tag">07 — Parlons projet</div>
+      </div>
+
+      <h2 class="contact-hero reveal">
+        Un appel d'offres, un audit, un dépannage&nbsp;? <em>Parlons-en dès maintenant.</em>
+      </h2>
+
+      <div class="contacts-grid reveal">
+        {contacts.filter(c => c.name || c.tel || c.email).map((c) => (
+          <div class="contact-card">
+            <div class="role-tag">{c.role}</div>
+            <div class="nom">{c.name}</div>
+            <div class="titre">{c.title}</div>
+            <div class="contact-info">
+              {c.tel && (
+                <a href={`tel:${c.tel.replace(/\s+/g, '')}`}>
+                  <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                  {c.tel}
+                </a>
+              )}
+              {c.email && (
+                <a href={`mailto:${c.email}`}>
+                  <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                  {c.email}
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="address-bar reveal">
+        <div class="left">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+          <span><strong>SARL MEG Régulation</strong> · 5 Impasse de la Colombette · 31000 Toulouse</span>
+        </div>
+        <div class="right">megr.fr</div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

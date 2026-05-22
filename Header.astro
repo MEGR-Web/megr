@@ -1,0 +1,31 @@
+---
+/**
+ * Topbar / navigation principale.
+ * - Sur la home, les liens sont des ancres (#qui, #services...)
+ * - Sur les autres pages, ils renvoient vers la home + ancre
+ */
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+const prefix = isHome ? '' : '/';
+---
+<nav class="topbar" id="topbar">
+  <a href={isHome ? '#top' : '/'} class="brand">
+    <svg class="brand-svg" aria-hidden="true"><use href="#logo-meg"/></svg>
+    <span class="brand-text">
+      <span class="word">MEG<em> Régulation</em></span>
+      <span class="tag">GTB · CVC · Toulouse</span>
+    </span>
+  </a>
+  <ul>
+    <li><a href={`${prefix}#qui`}>Société</a></li>
+    <li><a href={`${prefix}#services`}>Services</a></li>
+    <li><a href={`${prefix}#expertise`}>Expertise</a></li>
+    <li><a href={`${prefix}#references`}>Références</a></li>
+    <li><a href={`${prefix}#zone`}>Zone</a></li>
+  </ul>
+  <a href={`${prefix}#contact`} class="cta">
+    Nous consulter
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+    </svg>
+  </a>
+</nav>

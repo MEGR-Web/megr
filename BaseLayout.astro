@@ -1,0 +1,131 @@
+---
+/**
+ * Layout de base — gère le <head>, les fonts self-hosted, le SEO et le schema.org.
+ *
+ * Fonts : self-hosted via @fontsource (zéro requête Google Fonts → conforme RGPD,
+ * pas de bandeau cookie nécessaire pour ça).
+ */
+import '@fontsource/geist-sans/300.css';
+import '@fontsource/geist-sans/400.css';
+import '@fontsource/geist-sans/500.css';
+import '@fontsource/geist-sans/600.css';
+import '@fontsource/geist-sans/700.css';
+import '@fontsource/geist-mono/400.css';
+import '@fontsource/geist-mono/500.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+
+import '../styles/global.css';
+
+import Logo from '../components/Logo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title = 'MEG Régulation — L\'expertise GTB qui pilote vos énergies',
+  description = 'MEG Régulation — Solution Partner Siemens. Gestion Technique du Bâtiment, CVC, supervision multi-protocoles. Toulouse, Occitanie, Nouvelle-Aquitaine.',
+  canonicalURL = new URL(Astro.url.pathname, Astro.site).toString(),
+} = Astro.props;
+
+const ogImage = new URL('/og-image.png', Astro.site).toString();
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <!-- Schema.org LocalBusiness — gros bénéfice pour le SEO local Toulouse -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'MEG Régulation',
+    legalName: 'SARL MEG Régulation',
+    description: description,
+    url: 'https://megr.fr',
+    telephone: '+33617698762',
+    email: 'contact@megr.fr',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '5 Impasse de la Colombette',
+      addressLocality: 'Toulouse',
+      postalCode: '31000',
+      addressRegion: 'Occitanie',
+      addressCountry: 'FR',
+    },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Occitanie' },
+      { '@type': 'AdministrativeArea', name: 'Nouvelle-Aquitaine' },
+    ],
+    sameAs: ['https://megr.fr'],
+  })} />
+
+  <meta name="generator" content={Astro.generator} />
+</head>
+<body>
+  <Logo />
+  <Header />
+  <slot />
+  <Footer />
+
+  <!-- Interactions front : scroll reveal + nav blur au scroll -->
+  <script>
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+    }
+
+    // Stagger delay pour les enfants des grilles
+    document.querySelectorAll(
+      '.services-grid, .brands-row, .values-grid, .clients-grid, .numbers-grid, .contacts-grid'
+    ).forEach((grid) => {
+      Array.from(grid.children).forEach((child, i) => {
+        (child as HTMLElement).style.transitionDelay = `${i * 70}ms`;
+      });
+    });
+
+    // Floutage de la nav au scroll
+    const topbar = document.getElementById('topbar');
+    if (topbar) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) topbar.classList.add('scrolled');
+        else topbar.classList.remove('scrolled');
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>

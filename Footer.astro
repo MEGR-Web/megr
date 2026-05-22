@@ -1,0 +1,55 @@
+---
+const currentYear = new Date().getFullYear();
+const phone = '06 17 69 87 62';
+const email = 'contact@megr.fr';
+const phoneRaw = phone.replace(/\s+/g, '');
+---
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <svg class="brand-svg" aria-hidden="true" style="color: var(--bg-pure);"><use href="#logo-meg"/></svg>
+          <span class="brand-text">
+            <span class="word">MEG<em> Régulation</em></span>
+            <span class="tag">GTB · CVC · TOULOUSE</span>
+          </span>
+        </a>
+        <p>Solution Partner Siemens Building Technologies.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Société</h5>
+        <ul>
+          <li><a href="#qui">À propos</a></li>
+          <li><a href="#zone">Zone d'intervention</a></li>
+          <li><a href="#references">Références</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Audit &amp; ingénierie</a></li>
+          <li><a href="#services">GTB &amp; supervision</a></li>
+          <li><a href="#services">Maintenance</a></li>
+          <li><a href="#services">Formation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href={`tel:${phoneRaw}`}>{phone}</a></li>
+          <li><a href={`mailto:${email}`}>{email}</a></li>
+          <li><a href="https://megr.fr">megr.fr</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copy">© {currentYear} SARL MEG Régulation · Tous droits réservés</div>
+      <div class="tagline">L'expertise GTB qui <em>pilote vos énergies.</em></div>
+    </div>
+  </div>
+</footer>
